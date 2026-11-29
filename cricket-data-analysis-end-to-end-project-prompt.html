@@ -1,1 +1,583 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cricket Data Analysis — End-to-End Project Prompt</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    padding: 32px 16px;
+  }
+  .page { max-width: 760px; margin: 0 auto; }
+  h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2328;
+    border-bottom: 2px solid #3b82d4;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 24px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .badge {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: #57606a;
+    font-weight: 500;
+  }
+  .badge span { color: #3b82d4; font-weight: 700; }
+  .section {
+    margin-bottom: 28px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: #1f2328;
+    color: #ffffff;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-header .num {
+    background: #3b82d4;
+    color: #fff;
+    border-radius: 3px;
+    font-size: 11px;
+    padding: 1px 7px;
+    font-weight: 700;
+  }
+  .section-body { padding: 16px; background: #ffffff; }
+  .section-body p { margin-bottom: 10px; color: #1f2328; }
+  .schema-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 10px; }
+  .schema-table th {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #1f2328;
+  }
+  .schema-table td {
+    border: 1px solid #e5e7eb;
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  .schema-table tr:nth-child(even) td { background: #f7f8fa; }
+  .tag-num { color: #3b82d4; font-weight: 600; }
+  .tag-cat { color: #7c5cd8; font-weight: 600; }
+  code {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    color: #1f2328;
+  }
+  pre {
+    background: #1f2328;
+    color: #e6edf3;
+    border-radius: 5px;
+    padding: 14px 16px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  pre .kw { color: #ff7b72; }
+  pre .fn { color: #d2a8ff; }
+  pre .str { color: #a5d6ff; }
+  pre .cmt { color: #8b949e; font-style: italic; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+  .sub-section { margin-top: 12px; margin-bottom: 6px; }
+  .sub-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3b82d4;
+    border-left: 3px solid #3b82d4;
+    padding-left: 8px;
+    margin-bottom: 8px;
+  }
+  .vis-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .vis-table th {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .vis-table td {
+    border: 1px solid #e5e7eb;
+    padding: 6px 10px;
+    vertical-align: top;
+  }
+  .vis-table tr:nth-child(even) td { background: #f7f8fa; }
+  .alert {
+    background: #fff8e1;
+    border: 1px solid #f0c040;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+    color: #57606a;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>🏏 End-to-End Cricket Data Analysis</h1>
+  <p class="subtitle">Complete project prompt using SQL &amp; Python — verified against <strong>cricket_data_analysis_dataset1.xlsx</strong></p>
+
+  <div class="badge-row">
+    <div class="badge">File: <span>cricket_data_analysis_dataset1.xlsx</span></div>
+    <div class="badge">Sheet: <span>Cricket_Data</span></div>
+    <div class="badge">Rows: <span>400</span></div>
+    <div class="badge">Columns: <span>15</span></div>
+    <div class="badge">Years: <span>2015–2024</span></div>
+    <div class="badge">Formats: <span>Test · ODI · T20I</span></div>
+    <div class="badge">Results: <span>Won · Lost · Draw</span></div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">01</span> ROLE &amp; OBJECTIVE</div>
+    <div class="section-body">
+      <p>Act as an expert <strong>Data Analyst, SQL Developer, Python Programmer, and Data Visualization Specialist</strong>.</p>
+      <p>You are given a cricket player-level match performance dataset. Your goal is to perform a complete end-to-end data analysis using SQL and Python to extract meaningful insights about player performance, team performance, match results, batting trends, and bowling statistics.</p>
+      <div class="alert">⚠️ Use only the uploaded dataset. Do not generate, assume, or fill in missing records. Every query and insight must be grounded in actual data.</div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">02</span> DATASET SCHEMA (15 COLUMNS — VERIFIED)</div>
+    <div class="section-body">
+      <table class="schema-table">
+        <tr>
+          <th>Column</th><th>Type</th><th>Category</th><th>Description</th><th>Sample Value</th>
+        </tr>
+        <tr><td><code>Match_ID</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Unique match identifier</td><td>M0001</td></tr>
+        <tr><td><code>Match_Date</code></td><td>Date</td><td class="tag-cat">Categorical</td><td>Date of match (YYYY-MM-DD)</td><td>2015-01-04</td></tr>
+        <tr><td><code>Year</code></td><td>Integer</td><td class="tag-num">Numerical</td><td>Year the match was played</td><td>2015</td></tr>
+        <tr><td><code>Format</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Test / ODI / T20I</td><td>ODI</td></tr>
+        <tr><td><code>Venue</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Stadium name and city</td><td>Greater Noida Stadium</td></tr>
+        <tr><td><code>Team</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Player's team</td><td>Australia</td></tr>
+        <tr><td><code>Opponent</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Opposition team</td><td>Afghanistan</td></tr>
+        <tr><td><code>Player</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Full name of the player</td><td>Glenn Maxwell</td></tr>
+        <tr><td><code>Role</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Batsman/Bowler/All-rounder/Wicketkeeper/Batter</td><td>All-rounder</td></tr>
+        <tr><td><code>Runs_Scored</code></td><td>Integer</td><td class="tag-num">Numerical</td><td>Runs scored by player in the match</td><td>34</td></tr>
+        <tr><td><code>Balls_Faced</code></td><td>Integer</td><td class="tag-num">Numerical</td><td>Balls faced by the player</td><td>37</td></tr>
+        <tr><td><code>Strike_Rate</code></td><td>Decimal</td><td class="tag-num">Numerical</td><td>(Runs_Scored / Balls_Faced) × 100 — formula column</td><td>91.89</td></tr>
+        <tr><td><code>Wickets_Taken</code></td><td>Integer</td><td class="tag-num">Numerical</td><td>Wickets taken by the player</td><td>2</td></tr>
+        <tr><td><code>Runs_Conceded</code></td><td>Integer</td><td class="tag-num">Numerical</td><td>Runs given away while bowling</td><td>33</td></tr>
+        <tr><td><code>Match_Result</code></td><td>String</td><td class="tag-cat">Categorical</td><td>Won / Lost / Draw (from team's perspective)</td><td>Lost</td></tr>
+      </table>
+      <p><strong>Important Note on Role column:</strong> The dataset uses both <code>Batter</code> and <code>Batsman</code> for batting players. Normalize these to a single value during cleaning.</p>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">03</span> STEP 1 — PYTHON: DATA LOADING &amp; CLEANING</div>
+    <div class="section-body">
+<pre><span class="cmt"># ── STEP 1: Import libraries ──────────────────────────────────────────</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> sqlite3
+<span class="kw">import</span> warnings
+warnings.filterwarnings(<span class="str">'ignore'</span>)
+
+<span class="cmt"># ── STEP 2: Load the Excel file ────────────────────────────────────────</span>
+df = pd.<span class="fn">read_excel</span>(<span class="str">"cricket_data_analysis_dataset1.xlsx"</span>,
+                   sheet_name=<span class="str">"Cricket_Data"</span>)
+
+<span class="cmt"># ── STEP 3: Basic overview ─────────────────────────────────────────────</span>
+<span class="fn">print</span>(<span class="str">"Shape:"</span>, df.shape)          <span class="cmt"># (400, 15)</span>
+<span class="fn">print</span>(df.dtypes)
+<span class="fn">print</span>(df.head())
+<span class="fn">print</span>(df.describe())
+<span class="fn">print</span>(df.info())
+
+<span class="cmt"># ── STEP 4: Missing value check ────────────────────────────────────────</span>
+<span class="fn">print</span>(<span class="str">"Missing values:\n"</span>, df.<span class="fn">isnull</span>().<span class="fn">sum</span>())
+
+<span class="cmt"># ── STEP 5: Duplicate check ────────────────────────────────────────────</span>
+<span class="fn">print</span>(<span class="str">"Duplicates:"</span>, df.<span class="fn">duplicated</span>().<span class="fn">sum</span>())
+df = df.<span class="fn">drop_duplicates</span>()
+
+<span class="cmt"># ── STEP 6: Fix data types ─────────────────────────────────────────────</span>
+df[<span class="str">'Match_Date'</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="str">'Match_Date'</span>])
+df[<span class="str">'Year'</span>] = df[<span class="str">'Year'</span>].<span class="fn">astype</span>(<span class="str">'int'</span>)
+
+<span class="cmt"># ── STEP 7: Normalize Role column (Batter → Batsman) ──────────────────</span>
+df[<span class="str">'Role'</span>] = df[<span class="str">'Role'</span>].<span class="fn">replace</span>({<span class="str">'Batter'</span>: <span class="str">'Batsman'</span>})
+
+<span class="cmt"># ── STEP 8: Validate numerical columns ────────────────────────────────</span>
+<span class="fn">print</span>(<span class="str">"Negative Runs_Scored:"</span>, (df[<span class="str">'Runs_Scored'</span>] &lt; 0).<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="str">"Negative Balls_Faced:"</span>, (df[<span class="str">'Balls_Faced'</span>] &lt; 0).<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="str">"Unusual Strike_Rate (&gt;500):"</span>, (df[<span class="str">'Strike_Rate'</span>] &gt; 500).<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="str">"Negative Wickets_Taken:"</span>, (df[<span class="str">'Wickets_Taken'</span>] &lt; 0).<span class="fn">sum</span>())
+
+<span class="cmt"># ── STEP 9: Load to SQLite in-memory DB ───────────────────────────────</span>
+conn = sqlite3.<span class="fn">connect</span>(<span class="str">":memory:"</span>)
+df.<span class="fn">to_sql</span>(<span class="str">"cricket_data"</span>, conn, index=<span class="kw">False</span>, if_exists=<span class="str">"replace"</span>)
+<span class="fn">print</span>(<span class="str">"✅ Data loaded into SQLite successfully."</span>)</pre>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">04</span> STEP 2 — SQL: 12 ANALYTICAL QUERIES</div>
+    <div class="section-body">
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q1 — Matches per Format</div>
+<pre><span class="cmt">-- Purpose: Understand distribution of match formats in the dataset</span>
+<span class="kw">SELECT</span> Format,
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> Match_ID) <span class="kw">AS</span> Total_Matches
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Format
+<span class="kw">ORDER BY</span> Total_Matches <span class="kw">DESC</span>;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q2 — Top 10 Run Scorers</div>
+<pre><span class="cmt">-- Purpose: Identify the highest run-scoring players across all formats</span>
+<span class="kw">SELECT</span> Player, Team,
+       <span class="fn">SUM</span>(Runs_Scored) <span class="kw">AS</span> Total_Runs,
+       <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Appearances,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Runs_Scored), 2) <span class="kw">AS</span> Avg_Runs_Per_Appearance,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Strike_Rate), 2) <span class="kw">AS</span> Avg_Strike_Rate
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Player, Team
+<span class="kw">ORDER BY</span> Total_Runs <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 10;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q3 — Top 10 Wicket Takers</div>
+<pre><span class="cmt">-- Purpose: Identify the most effective bowlers in the dataset</span>
+<span class="kw">SELECT</span> Player, Team,
+       <span class="fn">SUM</span>(Wickets_Taken) <span class="kw">AS</span> Total_Wickets,
+       <span class="fn">SUM</span>(Runs_Conceded) <span class="kw">AS</span> Total_Runs_Conceded,
+       <span class="fn">ROUND</span>(<span class="fn">CAST</span>(<span class="fn">SUM</span>(Runs_Conceded) <span class="kw">AS</span> FLOAT) /
+             <span class="fn">NULLIF</span>(<span class="fn">SUM</span>(Wickets_Taken), 0), 2) <span class="kw">AS</span> Bowling_Average
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Player, Team
+<span class="kw">ORDER BY</span> Total_Wickets <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> 10;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q4 — Average Strike Rate by Role and Format</div>
+<pre><span class="cmt">-- Purpose: Compare batting aggression across roles and match formats</span>
+<span class="kw">SELECT</span> Role, Format,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Strike_Rate), 2) <span class="kw">AS</span> Avg_Strike_Rate,
+       <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Records
+<span class="kw">FROM</span> cricket_data
+<span class="kw">WHERE</span> Balls_Faced &gt; 0
+<span class="kw">GROUP BY</span> Role, Format
+<span class="kw">ORDER BY</span> Format, Avg_Strike_Rate <span class="kw">DESC</span>;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q5 — Team Win/Loss Record with Win Percentage</div>
+<pre><span class="cmt">-- Purpose: Determine the best performing teams based on win rate</span>
+<span class="kw">SELECT</span> Team,
+       <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Won'</span>  <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> Wins,
+       <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Lost'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> Losses,
+       <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Draw'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> Draws,
+       <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Total_Matches,
+       <span class="fn">ROUND</span>(<span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Won'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) * 100.0
+             / <span class="fn">COUNT</span>(*), 2) <span class="kw">AS</span> Win_Percentage
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Team
+<span class="kw">ORDER BY</span> Win_Percentage <span class="kw">DESC</span>;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q6 — Year-wise Performance Trend</div>
+<pre><span class="cmt">-- Purpose: Track how batting and bowling performance changed year over year</span>
+<span class="kw">SELECT</span> Year, Format,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Runs_Scored), 2)    <span class="kw">AS</span> Avg_Runs,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Strike_Rate), 2)    <span class="kw">AS</span> Avg_Strike_Rate,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Wickets_Taken), 2)  <span class="kw">AS</span> Avg_Wickets,
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> Match_ID)       <span class="kw">AS</span> Matches
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Year, Format
+<span class="kw">ORDER BY</span> Year, Format;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q7 — Venue-wise Match Count &amp; Win Rate</div>
+<pre><span class="cmt">-- Purpose: Determine which venues have hosted the most matches and best win rates</span>
+<span class="kw">SELECT</span> Venue,
+       <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> Match_ID) <span class="kw">AS</span> Matches_Hosted,
+       <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Won'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> Wins,
+       <span class="fn">ROUND</span>(<span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Won'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) * 100.0
+             / <span class="fn">COUNT</span>(*), 2) <span class="kw">AS</span> Win_Pct
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Venue
+<span class="kw">ORDER BY</span> Matches_Hosted <span class="kw">DESC</span>;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q8 — Top All-Rounders (Runs + Wickets)</div>
+<pre><span class="cmt">-- Purpose: Find players who contributed both with bat and ball</span>
+<span class="kw">SELECT</span> Player, Team,
+       <span class="fn">SUM</span>(Runs_Scored)   <span class="kw">AS</span> Total_Runs,
+       <span class="fn">SUM</span>(Wickets_Taken) <span class="kw">AS</span> Total_Wickets,
+       <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Appearances
+<span class="kw">FROM</span> cricket_data
+<span class="kw">WHERE</span> Role = <span class="str">'All-rounder'</span>
+<span class="kw">GROUP BY</span> Player, Team
+<span class="kw">HAVING</span> Total_Runs &gt; 50 <span class="kw">AND</span> Total_Wickets &gt; 2
+<span class="kw">ORDER BY</span> Total_Wickets <span class="kw">DESC</span>, Total_Runs <span class="kw">DESC</span>;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q9 — Player Ranking Using DENSE_RANK Window Function</div>
+<pre><span class="cmt">-- Purpose: Rank players by total runs within each format using window functions</span>
+<span class="kw">WITH</span> player_runs <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> Player, Team, Format,
+           <span class="fn">SUM</span>(Runs_Scored) <span class="kw">AS</span> Total_Runs
+    <span class="kw">FROM</span> cricket_data
+    <span class="kw">GROUP BY</span> Player, Team, Format
+)
+<span class="kw">SELECT</span> Player, Team, Format, Total_Runs,
+       <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> Format <span class="kw">ORDER BY</span> Total_Runs <span class="kw">DESC</span>) <span class="kw">AS</span> Rank_In_Format
+<span class="kw">FROM</span> player_runs
+<span class="kw">ORDER BY</span> Format, Rank_In_Format;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q10 — Hardest Opponents (Most Losses Against)</div>
+<pre><span class="cmt">-- Purpose: Find opponents that caused the most losses</span>
+<span class="kw">SELECT</span> Opponent,
+       <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Matches_Against,
+       <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Lost'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> Losses,
+       <span class="fn">ROUND</span>(<span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Lost'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) * 100.0
+             / <span class="fn">COUNT</span>(*), 2) <span class="kw">AS</span> Loss_Pct
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Opponent
+<span class="kw">ORDER BY</span> Loss_Pct <span class="kw">DESC</span>;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q11 — Player Performance: Won vs Lost Matches (CTE)</div>
+<pre><span class="cmt">-- Purpose: Compare player contribution in winning vs losing matches</span>
+<span class="kw">WITH</span> perf <span class="kw">AS</span> (
+    <span class="kw">SELECT</span> Player, Match_Result,
+           <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Runs_Scored), 2)   <span class="kw">AS</span> Avg_Runs,
+           <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Wickets_Taken), 2) <span class="kw">AS</span> Avg_Wickets,
+           <span class="fn">COUNT</span>(*) <span class="kw">AS</span> Matches
+    <span class="kw">FROM</span> cricket_data
+    <span class="kw">GROUP BY</span> Player, Match_Result
+)
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> perf
+<span class="kw">ORDER BY</span> Player, Match_Result;</pre>
+      </div>
+
+      <div class="sub-section">
+        <div class="sub-section-title">Q12 — Final Player Scorecard (All-round Summary)</div>
+<pre><span class="cmt">-- Purpose: Produce one comprehensive performance row per player</span>
+<span class="kw">SELECT</span> Player, Team,
+       <span class="fn">COUNT</span>(*)                       <span class="kw">AS</span> Total_Appearances,
+       <span class="fn">SUM</span>(Runs_Scored)               <span class="kw">AS</span> Total_Runs,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Runs_Scored), 2)    <span class="kw">AS</span> Avg_Runs,
+       <span class="fn">MAX</span>(Runs_Scored)               <span class="kw">AS</span> Highest_Score,
+       <span class="fn">SUM</span>(Wickets_Taken)             <span class="kw">AS</span> Total_Wickets,
+       <span class="fn">ROUND</span>(<span class="fn">AVG</span>(Strike_Rate), 2)    <span class="kw">AS</span> Avg_Strike_Rate,
+       <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Won'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> Wins,
+       <span class="fn">ROUND</span>(<span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> Match_Result = <span class="str">'Won'</span> <span class="kw">THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) * 100.0
+             / <span class="fn">COUNT</span>(*), 2)           <span class="kw">AS</span> Win_Pct
+<span class="kw">FROM</span> cricket_data
+<span class="kw">GROUP BY</span> Player, Team
+<span class="kw">ORDER BY</span> Total_Runs <span class="kw">DESC</span>;</pre>
+      </div>
+
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">05</span> STEP 3 — PYTHON: EDA &amp; VISUALIZATIONS (8 CHARTS)</div>
+    <div class="section-body">
+      <table class="vis-table">
+        <tr>
+          <th>#</th><th>Chart Type</th><th>Columns Used</th><th>What It Shows</th><th>Key Insight</th>
+        </tr>
+        <tr>
+          <td>1</td><td>Horizontal Bar</td><td>Player, Runs_Scored</td><td>Top 10 run scorers (SUM)</td><td>Identify best batsmen overall</td>
+        </tr>
+        <tr>
+          <td>2</td><td>Horizontal Bar</td><td>Player, Wickets_Taken</td><td>Top 10 wicket takers (SUM)</td><td>Identify best bowlers overall</td>
+        </tr>
+        <tr>
+          <td>3</td><td>Clustered Bar</td><td>Format, Role, Strike_Rate</td><td>Avg strike rate per role per format</td><td>T20I aggression vs Test patience</td>
+        </tr>
+        <tr>
+          <td>4</td><td>Column Chart</td><td>Team, Runs_Scored</td><td>Total runs scored per team</td><td>Strongest batting teams</td>
+        </tr>
+        <tr>
+          <td>5</td><td>Pie/Donut Chart</td><td>Match_Result</td><td>Won / Lost / Draw distribution</td><td>Overall result balance in dataset</td>
+        </tr>
+        <tr>
+          <td>6</td><td>Line Chart</td><td>Year, Format, Runs_Scored</td><td>Year-wise avg runs by format</td><td>Performance trends over time</td>
+        </tr>
+        <tr>
+          <td>7</td><td>Bar Chart</td><td>Venue, Match_ID</td><td>Top 10 venues by matches hosted</td><td>Most-used international venues</td>
+        </tr>
+        <tr>
+          <td>8</td><td>Scatter Plot</td><td>Balls_Faced, Runs_Scored, Format</td><td>Runs vs Balls Faced colored by Format</td><td>Batting efficiency differences by format</td>
+        </tr>
+        <tr>
+          <td>9</td><td>Heatmap</td><td>Runs_Scored, Balls_Faced, Strike_Rate, Wickets_Taken, Runs_Conceded</td><td>Correlation matrix of all numerics</td><td>Relationships between batting/bowling stats</td>
+        </tr>
+        <tr>
+          <td>10</td><td>Box Plot</td><td>Role, Strike_Rate</td><td>Strike rate distribution per role</td><td>Spread and outliers per player type</td>
+        </tr>
+      </table>
+
+<pre><span class="cmt"># ── Chart 1: Top 10 Run Scorers ───────────────────────────────────────</span>
+top_runs = df.<span class="fn">groupby</span>(<span class="str">'Player'</span>)[<span class="str">'Runs_Scored'</span>].<span class="fn">sum</span>().<span class="fn">nlargest</span>(10).<span class="fn">reset_index</span>()
+
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(10, 6))
+ax.<span class="fn">barh</span>(top_runs[<span class="str">'Player'</span>], top_runs[<span class="str">'Runs_Scored'</span>], color=<span class="str">'#3b82d4'</span>)
+ax.<span class="fn">set_title</span>(<span class="str">'Top 10 Run Scorers'</span>, fontsize=14, fontweight=<span class="str">'bold'</span>)
+ax.<span class="fn">set_xlabel</span>(<span class="str">'Total Runs Scored'</span>)
+ax.<span class="fn">invert_yaxis</span>()
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()
+
+<span class="cmt"># ── Chart 9: Correlation Heatmap ──────────────────────────────────────</span>
+num_cols = [<span class="str">'Runs_Scored'</span>, <span class="str">'Balls_Faced'</span>, <span class="str">'Strike_Rate'</span>,
+            <span class="str">'Wickets_Taken'</span>, <span class="str">'Runs_Conceded'</span>]
+fig, ax = plt.<span class="fn">subplots</span>(figsize=(8, 6))
+sns.<span class="fn">heatmap</span>(df[num_cols].<span class="fn">corr</span>(), annot=<span class="kw">True</span>, fmt=<span class="str">'.2f'</span>,
+            cmap=<span class="str">'coolwarm'</span>, ax=ax)
+ax.<span class="fn">set_title</span>(<span class="str">'Correlation Matrix — Numerical Columns'</span>, fontweight=<span class="str">'bold'</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()</pre>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">06</span> ANALYTICAL QUESTIONS TO ANSWER</div>
+    <div class="section-body">
+      <div class="sub-section">
+        <div class="sub-section-title">Batting Analysis</div>
+        <ul>
+          <li>Who are the top 10 run scorers? Which team do they belong to?</li>
+          <li>Which player has the highest average runs per appearance?</li>
+          <li>Who has the highest single-match strike rate (where Balls_Faced &gt; 5)?</li>
+          <li>Which team has accumulated the most total runs?</li>
+          <li>How does average runs scored differ across Test, ODI, and T20I?</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-title">Bowling Analysis</div>
+        <ul>
+          <li>Who has taken the highest total wickets?</li>
+          <li>Which player has the best bowling average (Runs_Conceded / Wickets_Taken)?</li>
+          <li>Which team collectively has the most wickets across all matches?</li>
+          <li>Compare bowling economy across Test, ODI, and T20I formats.</li>
+        </ul>
+      </div>
+      <div class="sub-section">
+        <div class="sub-section-title">Team &amp; Match Analysis</div>
+        <ul>
+          <li>Which team has the highest win percentage overall?</li>
+          <li>Which team performs best against specific opponents?</li>
+          <li>Which year had the highest average batting performance?</li>
+          <li>Which venue produced the highest-scoring matches?</li>
+          <li>What is the distribution of Won / Lost / Draw results in the dataset?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">07</span> IMPORTANT NOTES &amp; ASSUMPTIONS</div>
+    <div class="section-body">
+      <ul>
+        <li><strong>Record level:</strong> Each row is one player's performance in one match — not a full match scorecard. Do not sum team totals directly; use <code>GROUP BY Team, Match_ID</code> first to avoid double-counting.</li>
+        <li><strong>Strike_Rate</strong> is a formula column: <code>IF(Balls_Faced=0, 0, ROUND(Runs_Scored/Balls_Faced*100, 2))</code>. Rows where <code>Balls_Faced = 0</code> produce Strike_Rate = 0 and should be excluded from strike rate aggregations.</li>
+        <li><strong>Role inconsistency:</strong> Both <code>Batter</code> and <code>Batsman</code> appear — normalize to one value before grouping by Role.</li>
+        <li><strong>Match_Result = "Draw"</strong> is present in Test matches — handle separately from Won/Lost in win percentage calculations.</li>
+        <li><strong>Runs_Conceded = 0</strong> for batsmen/wicketkeepers who did not bowl — exclude from bowling analysis using <code>WHERE Wickets_Taken &gt; 0 OR Runs_Conceded &gt; 0</code>.</li>
+        <li>Use <code>NULLIF(denominator, 0)</code> in SQL to avoid division-by-zero errors in rate calculations.</li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">08</span> EXPECTED DELIVERABLES</div>
+    <div class="section-body">
+      <ol>
+        <li>Cleaned and validated DataFrame with a data quality report</li>
+        <li>Results for all 12 SQL queries presented as tables</li>
+        <li>All 10 visualizations with titles, axis labels, and legends</li>
+        <li>Answers to all analytical questions from Section 06</li>
+        <li>Final Player Scorecard table per player (runs, wickets, appearances, avg, win%)</li>
+        <li>Written summary of at least 8 key insights found in the data</li>
+        <li>Recommendations for team selection based on role-wise performance</li>
+      </ol>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <div class="section-header"><span class="num">09</span> TOOLS &amp; LIBRARIES</div>
+    <div class="section-body">
+      <table class="schema-table">
+        <tr><th>Tool</th><th>Purpose</th></tr>
+        <tr><td><code>pandas</code></td><td>Data loading, cleaning, manipulation, groupby aggregations</td></tr>
+        <tr><td><code>numpy</code></td><td>Numerical calculations and array operations</td></tr>
+        <tr><td><code>matplotlib</code></td><td>Bar charts, line charts, scatter plots, pie charts</td></tr>
+        <tr><td><code>seaborn</code></td><td>Heatmaps, box plots, statistical visualizations</td></tr>
+        <tr><td><code>sqlite3</code></td><td>In-memory SQL database — run all 12 queries via Python</td></tr>
+        <tr><td><code>openpyxl</code></td><td>Required by pandas to read .xlsx files</td></tr>
+      </table>
+      <p style="margin-top:10px">Install all dependencies: <code>pip install pandas numpy matplotlib seaborn openpyxl</code></p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Made with IBM Bob
+  </div>
+
+</div>
+</body>
+</html>
 
